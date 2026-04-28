@@ -1,0 +1,32 @@
+# Allgemein
+APP_NAME="Sozialpolitik Monitor"
+TZ="Europe/Berlin"
+DATABASE_URL="sqlite:///./monitor.db"
+SOURCES_FILE="./sources.yaml"
+TOPICS_FILE="./topics.yaml"
+USER_AGENT="SozialpolitikMonitor/0.1 (+https://example.org; contact=you@example.org)"
+DEFAULT_POLLING_MINUTES=60
+
+# LLM (optional)
+# none | openai_compat | ollama
+LLM_PROVIDER=none
+
+# OpenAI-kompatibel (z.B. OpenAI, Azure OpenAI, llama.cpp-server, vLLM, etc.)
+LLM_BASE_URL="https://api.openai.com/v1"
+LLM_API_KEY=""
+LLM_MODEL="gpt-4o-mini"  # Beispielwert
+LLM_TEMPERATURE=0.2
+
+# Ollama (lokal)
+OLLAMA_BASE_URL="http://localhost:11434"
+OLLAMA_MODEL="llama3.1:8b"
+
+# Alerts
+ALERTS_POLLING_MINUTES=30
+
+# SMTP (optional für E-Mail Alerts)
+SMTP_HOST=""
+SMTP_PORT=587
+SMTP_USERNAME=""
+SMTP_PASSWORD=""
+SMTP_FROM="monitor@example.org"

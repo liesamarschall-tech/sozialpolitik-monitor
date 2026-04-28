@@ -1,0 +1,67 @@
+# Beispiel-Quellen. Du kannst beliebig erweitern.
+# type:
+# - rss: RSS/Atom Feed
+# - json: JSON API (du definierst items_path + Feldmapping)
+# - html_watch: merkt sich eine Seite + schickt Item, wenn sich der extrahierte Text ändert
+
+- id: breg_presse
+  name: Bundesregierung – Pressemitteilungen
+  level: Bund
+  type: rss
+  url: "https://www.bundesregierung.de/service/rss/breg-de/1151244/feed.xml"
+  tags: ["Bundesregierung", "Presse"]
+  enabled: true
+
+- id: bmas_rss
+  name: BMAS – RSS
+  level: Bund
+  type: rss
+  url: "https://www.bmas.de/DE/Service/Newsletter/RSS/rss-feed.html"
+  tags: ["BMAS", "Arbeit", "Soziales"]
+  enabled: true
+
+- id: bundestag_themen
+  name: Bundestag – Themen RSS (Übersicht)
+  level: Bund
+  type: rss
+  url: "https://www.bundestag.de/services/rss/feeds_themen-249016"
+  tags: ["Bundestag", "Themen"]
+  enabled: true
+
+- id: bundesrat_rss
+  name: Bundesrat – RSS Übersicht
+  level: Bund
+  type: rss
+  url: "https://www.bundesrat.de/DE/service-navi/rss/rss-node.html"
+  tags: ["Bundesrat"]
+  enabled: true
+
+- id: landtag_nrw_news
+  name: Landtag NRW – Meldungen RSS
+  level: Land
+  state: NRW
+  type: rss
+  url: "https://www.landtag.nrw.de/home/aktuelles/meldungen-und-berichte/rss-newsfeed/rss-feed/contentArea/meldungen-rss-feed.xml"
+  tags: ["Landtag NRW"]
+  enabled: true
+
+# DIP / JSON API Beispiel (bitte an echte Endpoint-Struktur anpassen)
+- id: dip_example
+  name: DIP (Beispiel) – Vorgänge/Neu
+  level: Bund
+  type: json
+  url: "https://dip.bundestag.api.bund.dev/api/v1/vorgaenge"
+  params:
+    # Beispiel: ein Zeitraumfilter; die echten Parameter sind abhängig von der API
+    # from: "2026-01-01"
+    # size: 25
+  items_path: "data"   # Dot-Notation Pfad im JSON, z.B. "data.items"
+  mapping:
+    id: "id"
+    title: "title"
+    date: "date"
+    url: "url"
+    text: "abstract"
+  tags: ["DIP", "Bundestag"]
+  enabled: false
+

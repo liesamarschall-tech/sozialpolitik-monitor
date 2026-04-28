@@ -1,0 +1,15 @@
+# Sozialpolitik Monitor – MVP (Frontend)
+
+## Quickstart
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Erwartet Backend auf `http://127.0.0.1:8000` (Proxy ist in `vite.config.ts` gesetzt).
+
+UI Tabs:
+- Dashboard: Suche + Trefferliste + Chat
+- Alerts: Regeln anlegen/aktivieren
+- Quellen: Quellen ansehen/aktivieren + neue RSS-Quelle anlegen
